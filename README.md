@@ -1,8 +1,8 @@
-# Computer-use automation — Harbor Core
+# Computer-use automation
 
-interface.ai Assignment A. The model **discovers** a flow on a live UI. The saved **capability** is what an agent invokes. **Replay is deterministic** (no LLM in the decision loop).
+interface.ai Assignment A. The model **discovers** a flow on a live UI once. The saved **capability** is what an agent invokes. **Replay is deterministic** — no LLM in the decision loop.
 
-Requires **Python 3.11+** (3.12 used in development).
+Requires **Python 3.11+**.
 
 ## Setup
 
@@ -11,14 +11,23 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 playwright install chromium
-cp .env.example .env   # paste OPENAI_API_KEY or GEMINI_API_KEY — required for discover
+cp .env.example .env
 ```
 
-Replay, evals, and the local core **do not** need a model key.
+Keys (`.env`, never committed):
+
+| Variable | Needed for |
+|---|---|
+| `OPENAI_API_KEY` or `GEMINI_API_KEY` | `discover` only |
+| `LLM_PROVIDER=openai` (default) or `gemini` | which client `discover` uses |
+
+**Without live model APIs:** replay, evals, the local Harbor/Pioneer core, and the catalog all run. Only `python -m cua discover` calls OpenAI/Gemini.
 
 ## Demo path
 
-Terminal 1 — local vendor core (two tenants, no real bank, no real PII):
+Exact sequence the brief asks for: a goal → an LLM-driven run → replay of the resulting artifact.
+
+**Terminal 1** — local vendor core (stand-in for a credit-union back office; no real bank, no real PII):
 
 ```bash
 python -m cua core
@@ -27,7 +36,7 @@ python -m cua core
 Harbor: http://127.0.0.1:8765/harbor/  
 Pioneer (same product, different labels): http://127.0.0.1:8765/pioneer/
 
-Terminal 2 — discover (LLM, once):
+**Terminal 2** — discover (LLM, once):
 
 ```bash
 python -m cua discover \
@@ -35,9 +44,23 @@ python -m cua discover \
   --member-id 12345
 ```
 
-Set `LLM_PROVIDER=openai` (default) or `gemini` in `.env`.
+Writes `evidence/discovery/` (logs, screenshots, `artifact.yaml`) and `capabilities/lookup_member_savings.discovered.yaml`.
 
-Terminal 2 — replay (no LLM):
+**Then replay that artifact** (no LLM):
+
+```bash
+python -m cua replay --capability lookup_member_savings.discovered --member-id 12345
+```
+
+Happy path: `"kind": "success"` and `"savings_balance": "$4,250.18"`.
+
+Exceptional replay (same capability, bad id — a business outcome, not a crash):
+
+```bash
+python -m cua replay --capability lookup_member_savings.discovered --member-id 00000
+```
+
+The reviewed seed capability (`capabilities/lookup_member_savings.yaml`) is the same flow, handwritten and approved, and is what evals use:
 
 ```bash
 python -m cua replay --capability lookup_member_savings --member-id 12345
@@ -45,27 +68,14 @@ python -m cua replay --capability lookup_member_savings --member-id 00000
 python -m cua replay --capability lookup_member_savings --member-id 12345 --tenant pioneer
 ```
 
-Evals:
+Evals (stop `cua core` first if port 8765 is busy):
 
 ```bash
 python -m cua evals
 # or: pytest evals tests -q
 ```
 
-Capture `/evidence` without a model:
-
-```bash
-python -m cua evidence
-```
-
-Agent-facing catalog (tools + invoke):
-
-```bash
-python -m cua serve
-# GET  http://127.0.0.1:8766/capabilities/tools
-# POST http://127.0.0.1:8766/capabilities/lookup_member_savings/invoke
-#      {"arguments": {"member_id": "12345"}}
-```
+## Optional
 
 Human handoff of the **same live session**:
 
@@ -75,29 +85,24 @@ python -m cua hitl-demo --headed
 # open http://127.0.0.1:8766/operator/hitl  → Resume
 ```
 
-Irreversible open-account is `draft` and blocked unattended unless `--confirm`:
+Agent-facing catalog:
+
+```bash
+python -m cua serve
+# GET  http://127.0.0.1:8766/capabilities/tools
+# POST http://127.0.0.1:8766/capabilities/lookup_member_savings/invoke
+#      {"arguments": {"member_id": "12345"}}
+```
+
+Irreversible open-account is `draft`; unattended replay needs `--confirm`:
 
 ```bash
 python -m cua replay --capability open_sub_account --member-id 12345 --amount 25.00 --confirm
 ```
 
-## What is in the box
+Design write-up: [`REPORT.md`](REPORT.md). Run logs: [`evidence/`](evidence/).
 
-| Path | Role |
-|---|---|
-| `apps/legacy_core/` | Hostile CU/bank UI: tables, iframe, no test IDs, injected faults |
-| `capabilities/*.yaml` | Versioned, reviewable artifacts |
-| `cua/surface/` | Accessibility-tree driver (`DesktopSurface` is a stub) |
-| `cua/replay.py` | Deterministic executor + outcome taxonomy |
-| `cua/agent.py` | Observe → decide → act discovery |
-| `cua/policy.py` | Origin/action allowlist, irreversible gating, redaction |
-| `cua/escalation.py` | Pause / operator / resume on one Playwright session |
-| `cua/catalog.py` | Callable capability catalog |
-| `evals/` | Golden outcomes, overlay, stability, scripted discovery |
-| `evidence/` | Logs, screenshots, results |
-| `REPORT.md` | Design write-up |
-
-## Members in the proxy
+## Proxy members
 
 | ID | Result |
 |---|---|
@@ -106,5 +111,3 @@ python -m cua replay --capability open_sub_account --member-id 12345 --amount 25
 | `24680` | Permission denied |
 | `00000` | Record not found |
 | `12` / `abc` | Validation error |
-
-No network calls except the LLM provider during `discover`.

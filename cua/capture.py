@@ -112,19 +112,19 @@ async def capture_evidence(core_url: str) -> None:
     (settings.evidence_dir / "README.md").write_text(
         """# Evidence
 
-`replay_*` and `discovery_loop/` are produced by `python -m cua evidence`.
-`discovery/` is **only** from a live LLM run: `python -m cua discover ...` — do not overwrite it with `cua evidence`.
+Saved example artifact: `lookup_member_savings.yaml` (also `discovery/artifact.yaml` from the live LLM run).
 
-- `replay_success/` — deterministic replay with typed outputs
-- `replay_not_found/` — MEMBER_NOT_FOUND
-- `replay_validation/` — VALIDATION_ERROR
-- `replay_session_expired/` — SESSION_EXPIRED
-- `replay_pioneer/` — Harbor artifact on Pioneer via overlay
-- `catalog/tools.json` — agent-facing capability tools
-- `discovery_loop/` — observe/decide/act with scripted decisions
-- `discovery/` — genuine LLM discovery (required for submission)
-- `hitl/` — intervention + recorded human action + resume
-- `lookup_member_savings.yaml` — the capability artifact
+| Path | What it is |
+|---|---|
+| `discovery/` | Genuine LLM discovery: `run.jsonl` (`observe` / `decide` / `thought`), screenshots, compiled `artifact.yaml` |
+| `replay_success/` | Deterministic replay, typed `savings_balance` |
+| `replay_not_found/` | `business_outcome` / `MEMBER_NOT_FOUND` |
+| `replay_validation/` | `VALIDATION_ERROR` |
+| `replay_pioneer/` | Same Harbor artifact on Pioneer via overlay |
+| `hitl/` | Intervention on the live session + recorded human action |
+| `discovery_loop/` | Same agent loop with scripted decisions (no paid tokens) |
+
+`python -m cua evidence` refreshes replay/HITL folders. It does **not** overwrite `discovery/` — that folder is only from `python -m cua discover`.
 """,
         encoding="utf-8",
     )

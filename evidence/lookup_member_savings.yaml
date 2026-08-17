@@ -1,0 +1,121 @@
+schema_version: "1.0"
+capability_id: lookup_member_savings
+version: "1"
+title: Look up member savings balance
+description: >
+  Search the vendor core by member/CIF identifier, open the profile, and
+  extract the current savings balance. Invocable by an AI agent.
+vendor_app: harbor.core
+surface_kind: web_a11y
+entry_url: http://127.0.0.1:8765/harbor/
+contract:
+  parameters:
+    - name: member_id
+      type: string
+      required: true
+      description: Five-digit member / CIF identifier
+  outputs:
+    - name: savings_balance
+      type: string
+      description: Current savings balance as displayed
+steps:
+  - id: s1
+    action: type
+    risk_class: reversible
+    target:
+      description: Identifier field in the inquiry form
+      strategies:
+        - kind: role_name
+          role: textbox
+          name: "Member #"
+          exact: true
+        - kind: text
+          text: "Member #"
+          fragile: false
+    value: "{{member_id}}"
+    wait:
+      description: Identifier field is present
+      role: textbox
+      name: "Member #"
+      timeout_ms: 8000
+    notes: Parameterized at compile time from the discovery value.
+  - id: s2
+    action: click
+    risk_class: safe
+    target:
+      description: Submit inquiry
+      strategies:
+        - kind: role_name
+          role: button
+          name: Search Member
+          exact: true
+    checkpoint:
+      description: Search either returned a row or a known business message
+      text_contains: Open
+      timeout_ms: 8000
+  - id: s3
+    action: click
+    risk_class: safe
+    target:
+      description: Open the matching record
+      strategies:
+        - kind: role_name
+          role: link
+          name: Open
+          exact: true
+    checkpoint:
+      description: Profile table visible
+      name: Savings balance
+      timeout_ms: 8000
+  - id: s4
+    action: extract
+    risk_class: safe
+    target:
+      description: Savings balance cell
+      strategies:
+        - kind: role_name
+          role: none
+          name: Savings balance
+          exact: false
+        - kind: text
+          text: "$"
+    extract_as: savings_balance
+expected_outcomes:
+  - code: MEMBER_NOT_FOUND
+    when_text_contains: Record not found
+    message: No member/CIF exists for the supplied identifier.
+  - code: VALIDATION_ERROR
+    when_text_contains: Validation error
+    message: The core rejected the input as invalid.
+  - code: PERMISSION_DENIED
+    when_text_contains: Permission denied
+    message: Operator is not authorized for this record.
+  - code: SESSION_EXPIRED
+    when_text_contains: session has expired
+    message: The back-office session expired.
+recoveries:
+  - id: dismiss_notice
+    when_text_contains: System notice
+    action: click
+    max_times: 1
+    notes: Known vendor interstitial.
+    target:
+      description: Continue
+      strategies:
+        - kind: role_name
+          role: link
+          name: Continue
+tenant_overlays:
+  - tenant_id: pioneer
+    entry_url: http://127.0.0.1:8765/pioneer/
+    locator_rewrites:
+      - match_name: "Member #"
+        replace_name: CIF
+      - match_name: Search Member
+        replace_name: Find CIF
+success_checkpoint:
+  description: Savings balance is visible on the profile
+  name: Savings balance
+  timeout_ms: 8000
+approval: approved
+recorded_from: handwritten-seed

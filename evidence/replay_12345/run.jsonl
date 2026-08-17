@@ -1,0 +1,10 @@
+{"ts": "2026-08-15T04:09:34.338991+00:00", "event": "replay_start", "capability": "lookup_member_savings", "tenant": "pioneer", "run_id": "replay"}
+{"ts": "2026-08-15T04:09:34.650198+00:00", "event": "policy", "step": "s1", "allowed": true, "reason": ""}
+{"ts": "2026-08-15T04:09:34.886000+00:00", "event": "step", "step": "s1", "action": "type", "locator": "CIF"}
+{"ts": "2026-08-15T04:09:34.892998+00:00", "event": "policy", "step": "s2", "allowed": true, "reason": ""}
+{"ts": "2026-08-15T04:09:35.134109+00:00", "event": "step", "step": "s2", "action": "click", "locator": "Find CIF"}
+{"ts": "2026-08-15T04:09:35.162881+00:00", "event": "policy", "step": "s3", "allowed": true, "reason": ""}
+{"ts": "2026-08-15T04:09:35.388539+00:00", "event": "step", "step": "s3", "action": "click", "locator": "Open"}
+{"ts": "2026-08-15T04:09:35.405839+00:00", "event": "policy", "step": "s4", "allowed": true, "reason": ""}
+{"ts": "2026-08-15T04:09:35.409724+00:00", "event": "step", "step": "s4", "action": "extract", "locator": "Savings balance"}
+{"ts": "2026-08-15T04:09:35.412972+00:00", "event": "replay_end", "kind": "success", "capability_id": "lookup_member_savings", "outputs": {"savings_balance": "$***"}, "outcome_code": null, "message": "ok", "step_id": null, "expected": null, "observed": null, "recovered": [], "intervention_id": null, "evidence_dir": "/Users/ramparekh/Desktop/Interface AI - Ram Parekh/evidence/replay_[redacted:599447]"}

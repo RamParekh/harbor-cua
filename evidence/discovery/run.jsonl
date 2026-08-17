@@ -1,0 +1,10 @@
+{"ts": "2026-08-15T03:19:24.138624+00:00", "event": "replay_start", "capability": "lookup_member_savings", "tenant": null, "run_id": "discovery"}
+{"ts": "2026-08-15T03:19:24.460773+00:00", "event": "policy", "step": "s1", "allowed": true, "reason": ""}
+{"ts": "2026-08-15T03:19:24.692150+00:00", "event": "step", "step": "s1", "action": "type", "locator": "Member #"}
+{"ts": "2026-08-15T03:19:24.700929+00:00", "event": "policy", "step": "s2", "allowed": true, "reason": ""}
+{"ts": "2026-08-15T03:19:24.940269+00:00", "event": "step", "step": "s2", "action": "click", "locator": "Search Member"}
+{"ts": "2026-08-15T03:19:24.964630+00:00", "event": "policy", "step": "s3", "allowed": true, "reason": ""}
+{"ts": "2026-08-15T03:19:25.194385+00:00", "event": "step", "step": "s3", "action": "click", "locator": "Open"}
+{"ts": "2026-08-15T03:19:25.217144+00:00", "event": "policy", "step": "s4", "allowed": true, "reason": ""}
+{"ts": "2026-08-15T03:19:25.224338+00:00", "event": "step", "step": "s4", "action": "extract", "locator": "Savings balance"}
+{"ts": "2026-08-15T03:19:25.227788+00:00", "event": "replay_end", "kind": "success", "capability_id": "lookup_member_savings", "outputs": {"savings_balance": "$***"}, "outcome_code": null, "message": "ok", "step_id": null, "expected": null, "observed": null, "recovered": [], "intervention_id": null, "evidence_dir": "/Users/ramparekh/Desktop/Interface AI - Ram Parekh/evidence/discovery"}

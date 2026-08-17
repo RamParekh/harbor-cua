@@ -1,0 +1,6 @@
+{"ts": "2026-08-15T03:19:28.593949+00:00", "event": "replay_start", "capability": "lookup_member_savings", "tenant": null, "run_id": "replay_validation"}
+{"ts": "2026-08-15T03:19:28.861727+00:00", "event": "policy", "step": "s1", "allowed": true, "reason": ""}
+{"ts": "2026-08-15T03:19:29.084643+00:00", "event": "step", "step": "s1", "action": "type", "locator": "Member #"}
+{"ts": "2026-08-15T03:19:29.091002+00:00", "event": "policy", "step": "s2", "allowed": true, "reason": ""}
+{"ts": "2026-08-15T03:19:29.308899+00:00", "event": "step", "step": "s2", "action": "click", "locator": "Search Member"}
+{"ts": "2026-08-15T03:19:29.327341+00:00", "event": "business_outcome", "kind": "business_outcome", "capability_id": "lookup_member_savings", "outputs": {}, "outcome_code": "VALIDATION_ERROR", "message": "The core rejected the input as invalid.", "step_id": "s2", "expected": "Validation error", "observed": "Validation error", "recovered": [], "intervention_id": null, "evidence_dir": "/Users/ramparekh/Desktop/Interface AI - Ram Parekh/evidence/replay_validation"}

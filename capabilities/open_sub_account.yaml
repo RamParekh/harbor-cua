@@ -1,0 +1,90 @@
+schema_version: "1.0"
+capability_id: open_sub_account
+version: "1"
+title: Open a sub-account through confirmation
+description: Drive the irreversible open-account form to the confirmation screen.
+vendor_app: harbor.core
+surface_kind: web_a11y
+entry_url: http://127.0.0.1:8765/harbor/
+contract:
+  parameters:
+    - name: member_id
+      type: string
+      required: true
+      description: Five-digit member identifier
+    - name: amount
+      type: string
+      required: true
+      description: Initial deposit
+  outputs:
+    - name: confirmation_number
+      type: string
+      description: Core confirmation id
+steps:
+  - id: s1
+    action: click
+    risk_class: safe
+    target:
+      description: Open-account function in the nav
+      strategies:
+        - kind: role_name
+          role: link
+          name: Open Sub-Account
+  - id: s2
+    action: type
+    risk_class: reversible
+    target:
+      description: Member field on the open form
+      strategies:
+        - kind: role_name
+          role: textbox
+          name: "Member #"
+    value: "{{member_id}}"
+  - id: s3
+    action: type
+    risk_class: reversible
+    target:
+      description: Initial deposit
+      strategies:
+        - kind: role_name
+          role: textbox
+          name: Initial deposit
+    value: "{{amount}}"
+  - id: s4
+    action: click
+    risk_class: irreversible
+    target:
+      description: Commit the open
+      strategies:
+        - kind: role_name
+          role: button
+          name: Confirm Open Account
+    checkpoint:
+      description: Confirmation page
+      name: Confirmation number
+      timeout_ms: 8000
+  - id: s5
+    action: extract
+    risk_class: safe
+    target:
+      description: Confirmation number
+      strategies:
+        - kind: role_name
+          role: none
+          name: Confirmation number
+        - kind: text
+          text: "OA-"
+    extract_as: confirmation_number
+expected_outcomes:
+  - code: MEMBER_NOT_FOUND
+    when_text_contains: Record not found
+    message: No member exists for the supplied identifier.
+  - code: VALIDATION_ERROR
+    when_text_contains: Validation error
+    message: Deposit failed validation.
+success_checkpoint:
+  description: Confirmation issued
+  name: Confirmation number
+  timeout_ms: 8000
+approval: draft
+recorded_from: handwritten-seed

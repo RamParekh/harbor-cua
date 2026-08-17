@@ -1,0 +1,33 @@
+[main]
+- text: Harbor Credit Union — HCU Core 4.2 Back-office > Servicing > HCU Core 4.2 Functions
+- table:
+  - rowgroup:
+    - row "Member Inquiry":
+      - cell "Member Inquiry":
+        - link "Member Inquiry":
+          - /url: /harbor/search
+    - row "Open Sub-Account":
+      - cell "Open Sub-Account":
+        - link "Open Sub-Account":
+          - /url: /harbor/open
+- iframe
+
+[frame:1]
+- heading "Member Profile" [level=1]
+- table "Account summary":
+  - rowgroup:
+    - 'row "Member # 12345"':
+      - 'rowheader "Member #"'
+      - cell "12345"
+    - row "Name Alex Rivera":
+      - rowheader "Name"
+      - cell "Alex Rivera"
+    - row "Savings balance Savings balance":
+      - rowheader "Savings balance"
+      - cell "Savings balance": $4,250.18
+    - row "Status Active":
+      - rowheader "Status"
+      - cell "Active"
+- paragraph:
+  - link "Open Sub-Account":
+    - /url: /harbor/open?member_id=12345

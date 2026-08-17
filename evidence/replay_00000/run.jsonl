@@ -1,0 +1,6 @@
+{"ts": "2026-08-15T04:08:17.731539+00:00", "event": "replay_start", "capability": "lookup_member_savings", "tenant": null, "run_id": "replay"}
+{"ts": "2026-08-15T04:08:18.027429+00:00", "event": "policy", "step": "s1", "allowed": true, "reason": ""}
+{"ts": "2026-08-15T04:08:18.255260+00:00", "event": "step", "step": "s1", "action": "type", "locator": "Member #"}
+{"ts": "2026-08-15T04:08:18.269875+00:00", "event": "policy", "step": "s2", "allowed": true, "reason": ""}
+{"ts": "2026-08-15T04:08:18.513796+00:00", "event": "step", "step": "s2", "action": "click", "locator": "Search Member"}
+{"ts": "2026-08-15T04:08:18.531170+00:00", "event": "business_outcome", "kind": "business_outcome", "capability_id": "lookup_member_savings", "outputs": {}, "outcome_code": "MEMBER_NOT_FOUND", "message": "No member/CIF exists for the supplied identifier.", "step_id": "s2", "expected": "Record not found", "observed": "Record not found", "recovered": [], "intervention_id": null, "evidence_dir": "/Users/ramparekh/Desktop/Interface AI - Ram Parekh/evidence/replay_[redacted:e7042a]"}

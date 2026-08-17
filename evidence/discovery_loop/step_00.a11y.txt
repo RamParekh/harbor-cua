@@ -1,0 +1,20 @@
+[main]
+- text: Harbor Credit Union — HCU Core 4.2 Back-office > Servicing > HCU Core 4.2 Functions
+- table:
+  - rowgroup:
+    - row "Member Inquiry":
+      - cell "Member Inquiry":
+        - link "Member Inquiry":
+          - /url: /harbor/search
+    - row "Open Sub-Account":
+      - cell "Open Sub-Account":
+        - link "Open Sub-Account":
+          - /url: /harbor/open
+- iframe
+
+[frame:1]
+- heading "Member Inquiry" [level=1]
+- search "Member Inquiry":
+  - text: "Member #"
+  - 'textbox "Member #"'
+  - button "Search Member"

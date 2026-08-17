@@ -1,0 +1,20 @@
+allowed_origins:
+  - http://127.0.0.1:8765
+  - http://localhost:8765
+allowed_actions:
+  - click
+  - type
+  - select
+  - extract
+  - navigate
+  - dismiss
+  - wait
+max_steps: 20
+max_run_seconds: 120
+irreversible_name_patterns:
+  - Confirm Open Account
+  - Confirm New Account
+blocked_name_patterns:
+  - Delete
+  - Wire Transfer
+  - Close Account

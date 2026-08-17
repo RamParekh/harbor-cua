@@ -1,0 +1,15 @@
+{
+  "kind": "success",
+  "capability_id": "lookup_member_savings",
+  "outputs": {
+    "savings_balance": "$4,250.18"
+  },
+  "outcome_code": null,
+  "message": "ok",
+  "step_id": null,
+  "expected": null,
+  "observed": null,
+  "recovered": [],
+  "intervention_id": null,
+  "evidence_dir": "/Users/ramparekh/Desktop/Interface AI - Ram Parekh/evidence/replay_pioneer"
+}

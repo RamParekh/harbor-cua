@@ -1,0 +1,13 @@
+{
+  "kind": "business_outcome",
+  "capability_id": "lookup_member_savings",
+  "outputs": {},
+  "outcome_code": "MEMBER_NOT_FOUND",
+  "message": "No member/CIF exists for the supplied identifier.",
+  "step_id": "s2",
+  "expected": "Record not found",
+  "observed": "Record not found",
+  "recovered": [],
+  "intervention_id": null,
+  "evidence_dir": "/Users/ramparekh/Desktop/Interface AI - Ram Parekh/evidence/replay_00000"
+}

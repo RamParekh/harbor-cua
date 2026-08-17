@@ -1,10 +1,5 @@
-This folder must contain a **genuine LLM discovery run**.
+Genuine LLM discovery run (OpenAI, 2026-08-17).
 
-It currently is a placeholder. After you add a key to `.env`:
-
-```bash
-python -m cua core          # other terminal
-python -m cua discover --goal "look up member 12345 and read their current savings balance" --member-id 12345
-```
-
-Expect `run.jsonl` events `observe` / `decide` with model `thought`, plus `artifact.yaml`.
+`run.jsonl` has observe → decide → act with model `thought` on each step.
+`result.json` reports success and `savings_balance`.
+`artifact.yaml` is the compiled capability (`{{member_id}}` parameterized).

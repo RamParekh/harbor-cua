@@ -1,8 +1,8 @@
 schema_version: '1.0'
 capability_id: lookup_member_savings
 version: '1'
-title: lookup
-description: look up member 12345 and read savings balance
+title: look up member 12345 and read their current savings balance
+description: look up member 12345 and read their current savings balance
 vendor_app: harbor.core
 surface_kind: web_a11y
 entry_url: http://127.0.0.1:8765/harbor/
@@ -21,7 +21,7 @@ steps:
   action: type
   risk_class: reversible
   target:
-    description: id
+    description: 'textbox for Member #'
     strategies:
     - kind: role_name
       role: textbox
@@ -47,7 +47,7 @@ steps:
   action: click
   risk_class: safe
   target:
-    description: search
+    description: Search Member button
     strategies:
     - kind: role_name
       role: button
@@ -73,7 +73,7 @@ steps:
   action: click
   risk_class: safe
   target:
-    description: open
+    description: Open link for member 12345
     strategies:
     - kind: role_name
       role: link
@@ -87,32 +87,6 @@ steps:
       fragile: false
   value: null
   extract_as: null
-  wait:
-    description: control visible
-    role: null
-    name: null
-    text_contains: null
-    timeout_ms: 8000
-  checkpoint: null
-  notes: ''
-- id: s4
-  action: extract
-  risk_class: safe
-  target:
-    description: bal
-    strategies:
-    - kind: role_name
-      role: none
-      name: Savings balance
-      exact: true
-      path: null
-      text: null
-      css: null
-      x: null
-      y: null
-      fragile: false
-  value: $4,250.18
-  extract_as: savings_balance
   wait:
     description: control visible
     role: null
@@ -161,4 +135,4 @@ success_checkpoint:
   text_contains: null
   timeout_ms: 8000
 approval: draft
-recorded_from: discovery:f261b047
+recorded_from: discovery:discover

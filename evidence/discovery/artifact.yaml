@@ -1,0 +1,138 @@
+schema_version: '1.0'
+capability_id: lookup_member_savings
+version: '1'
+title: look up member 12345 and read their current savings balance
+description: look up member 12345 and read their current savings balance
+vendor_app: harbor.core
+surface_kind: web_a11y
+entry_url: http://127.0.0.1:8765/harbor/
+contract:
+  parameters:
+  - name: member_id
+    type: string
+    required: true
+    description: member id
+  outputs:
+  - name: savings_balance
+    type: string
+    description: savings balance
+steps:
+- id: s1
+  action: type
+  risk_class: reversible
+  target:
+    description: 'textbox for Member #'
+    strategies:
+    - kind: role_name
+      role: textbox
+      name: 'Member #'
+      exact: true
+      path: null
+      text: null
+      css: null
+      x: null
+      y: null
+      fragile: false
+  value: '{{member_id}}'
+  extract_as: null
+  wait:
+    description: control visible
+    role: null
+    name: null
+    text_contains: null
+    timeout_ms: 8000
+  checkpoint: null
+  notes: ''
+- id: s2
+  action: click
+  risk_class: safe
+  target:
+    description: Search Member button
+    strategies:
+    - kind: role_name
+      role: button
+      name: Search Member
+      exact: true
+      path: null
+      text: null
+      css: null
+      x: null
+      y: null
+      fragile: false
+  value: null
+  extract_as: null
+  wait:
+    description: control visible
+    role: null
+    name: null
+    text_contains: null
+    timeout_ms: 8000
+  checkpoint: null
+  notes: ''
+- id: s3
+  action: click
+  risk_class: safe
+  target:
+    description: Open link for member 12345
+    strategies:
+    - kind: role_name
+      role: link
+      name: Open
+      exact: true
+      path: null
+      text: null
+      css: null
+      x: null
+      y: null
+      fragile: false
+  value: null
+  extract_as: null
+  wait:
+    description: control visible
+    role: null
+    name: null
+    text_contains: null
+    timeout_ms: 8000
+  checkpoint: null
+  notes: ''
+expected_outcomes:
+- code: MEMBER_NOT_FOUND
+  when_text_contains: Record not found
+  message: No member/CIF exists for the supplied identifier.
+- code: VALIDATION_ERROR
+  when_text_contains: Validation error
+  message: The core rejected the input as invalid.
+- code: PERMISSION_DENIED
+  when_text_contains: Permission denied
+  message: Operator is not authorized for this record.
+- code: SESSION_EXPIRED
+  when_text_contains: session has expired
+  message: The back-office session expired.
+recoveries:
+- id: dismiss_notice
+  when_text_contains: System notice
+  action: click
+  target:
+    description: Continue on interstitial
+    strategies:
+    - kind: role_name
+      role: link
+      name: Continue
+      exact: true
+      path: null
+      text: null
+      css: null
+      x: null
+      y: null
+      fragile: false
+  max_times: 1
+  notes: Known vendor interstitial; dismiss and continue.
+tenant_overlays: []
+success_checkpoint:
+  description: Reached terminal success state
+  role: null
+  name: Savings balance
+  text_contains: null
+  timeout_ms: 8000
+approval: draft
+recorded_from: discovery:discover
